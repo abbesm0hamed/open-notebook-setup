@@ -1,0 +1,21 @@
+services:
+  open-notebook:
+    image: ghcr.io/lfnovo/open-notebook:v1-dev-single
+    container_name: open-notebook
+    restart: unless-stopped
+
+    ports:
+      - "8502:8502"
+      - "5055:5055"
+
+    volumes:
+      - open_notebook_data:/app/data
+
+    env_file:
+      - .env
+
+    environment:
+      API_URL: http://localhost:5055
+
+volumes:
+  open_notebook_data:
